@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="full" data-transparency="full" data-contrast="standard" data-input="pointer">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>UI 动效工作室 — 本地动效实验室</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23071013'/><circle cx='16' cy='16' r='8' fill='%23d8ff67'/></svg>">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">跳到动效演示</a>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">UI 动效工作室 / 本地实验室</p>
+        <h1>动效实验室</h1>
+      </div>
+      <p class="lede">试试 23 个交互示例。改变输入方式，检查中断、回退和完成状态。</p>
+    </header>
+
+    <nav class="lab-controls" aria-label="实验环境">
+      <label for="motion">动效偏好<select id="motion" data-environment="motion"><option value="full">完整动效</option><option value="reduced">减少动效</option></select></label>
+      <label for="transparency">透明效果<select id="transparency" data-environment="transparency"><option value="full">分层透明</option><option value="reduced">纯色表面</option></select></label>
+      <label for="contrast">对比度<select id="contrast" data-environment="contrast"><option value="standard">标准</option><option value="high">高对比度</option></select></label>
+      <label for="input">输入方式<select id="input" data-environment="input"><option value="pointer">鼠标或触摸</option><option value="keyboard">键盘</option></select></label>
+    </nav>
+
+    <main class="lab-grid" data-viewport="desktop">
+      <aside class="catalog-panel" aria-labelledby="catalog-heading">
+        <div class="panel-heading"><span>01</span><h2 id="catalog-heading">动效模式目录</h2></div>
+        <form class="filters" aria-label="动效模式筛选">
+          <label for="search">搜索动效<input id="search" name="search" type="search" autocomplete="off" placeholder="试试“智能体”或“图表”"></label>
+          <label for="component">组件类型<select id="component"><option value="">全部组件</option></select></label>
+          <label for="scenario">使用场景<select id="scenario"><option value="">全部场景</option></select></label>
+          <label for="grade">最低证据等级<select id="grade"><option value="sourced">已有来源</option><option value="specified">已形成规范</option><option value="lab-implemented" selected>已在实验室实现</option><option value="browser-verified">已通过浏览器验证</option></select></label>
+        </form>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <div id="catalog-list" class="catalog-list"></div>
+      </aside>
+
+      <section id="stage" class="stage-panel" tabindex="-1" aria-labelledby="stage-heading">
+        <div class="panel-heading"><span>02</span><h2 id="stage-heading">交互预览</h2></div>
+        <div id="demo-stage" class="demo-stage" data-testid="demo-stage"></div>
+      </section>
+
+      <aside class="evidence-panel" aria-labelledby="evidence-heading">
+        <div class="panel-heading"><span>03</span><h2 id="evidence-heading">验证记录</h2></div>
+        <div id="evidence"></div>
+        <form id="review-form" class="review-form">
+          <h3>人工评审</h3>
+          <label for="review-decision">评审结论<select id="review-decision"><option value="keep">保留候选方案</option><option value="revise">修改候选方案</option><option value="reject">淘汰候选方案</option></select></label>
+          <label for="review-notes">评审备注<textarea id="review-notes" rows="4" placeholder="哪些内容应该保留或调整？"></textarea></label>
+          <button type="submit" class="export-button">导出评审记录</button>
+          <p class="review-help">导出的文件只属于你的本地私有记录，不会修改公开模式库。</p>
+        </form>
+      </aside>
+    </main>
+    <p id="global-status" class="sr-only" role="status" aria-live="polite"></p>
+    <link rel="stylesheet" href="./scenes/scenes.css">
+    <script src="./scenes/scenes.js"></script>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

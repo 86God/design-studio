@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "implementationDigest": "sha256:63443b35dab43273e65df468f85018c621da1265ee6396861047ef3a26004a7c",
+  "environment": {
+    "browser": "Codex in-app browser",
+    "viewport": "wide and 430px simulated narrow workbench",
+    "locale": "zh-CN",
+    "motionPreference": "normal and reduced"
+  },
+  "gates": [
+    { "id": "G0", "status": "PASS", "evidence": ["brief.json", "reference.json"] },
+    { "id": "G1", "status": "PASS", "evidence": ["direction.md", "tokens.json"] },
+    { "id": "G2", "status": "PASS", "evidence": ["Pointer flow: selection → failure → preserved draft → retry → success", "Keyboard flow: navigation → selection → name entry → submission → success"] },
+    { "id": "G3", "status": "PASS", "evidence": ["Wide design-direction and motion-lab visual inspection", "430px simulated narrow design and booking visual inspection", "Normal and reduced-motion control exercised", "Accessibility tree exposed native controls, labels, live status, and result focus"] },
+    { "id": "G4", "status": "NOT_APPLICABLE", "evidence": ["Browser-only vertical slice"] }
+  ],
+  "notes": ["Evidence is limited to the local browser example", "Native framework, physical-device, and production behavior remain outside this example's claim"]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI Motion Studio"
+  short_description: "Design and verify motion within the accepted product direction"
+  default_prompt: "Use $ui-motion-studio to audit, prototype or verify motion for the accepted interface."
+policy:
+  allow_implicit_invocation: true

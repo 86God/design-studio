@@ -1,0 +1,115 @@
+#preview {
+  width: 100%;
+}
+#preview .trigger {
+  max-width: 38cqw;
+  overflow-wrap: anywhere;
+  text-align: left;
+  white-space: normal;
+}
+#preview #panel {
+  gap: 8px;
+}
+#preview .trigger span {
+  flex: none;
+}
+#preview .segments button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#preview .options {
+  max-height: 76cqh;
+  overflow: auto;
+}
+#preview .options button {
+  overflow-wrap: anywhere;
+}
+#preview #content .field.alt {
+  height: auto;
+  min-height: 0;
+  margin: 4px auto;
+  padding: 3% 3.8%;
+  width: 95%;
+}
+#preview #content .alt.grid {
+  padding: 3%;
+  gap: 10px;
+  grid-auto-rows: clamp(130px, 36cqw, 202px);
+}
+#preview #content .alt.strip .stage {
+  height: clamp(224px, 61cqw, 385px);
+}
+#preview #content .alt.strip .sample {
+  grid-template-rows: minmax(0, 1fr) 24px;
+}
+#preview #content .alt.strip .sample strong {
+  line-height: 1.45;
+}
+#preview #content .alt .sample .tile {
+  border-radius: 5px;
+}
+#preview #content .alt.grid .sample strong {
+  line-height: 1.45;
+}
+#preview #content .alt.list {
+  min-height: 270px;
+}
+#preview .alt .rail button {
+  height: clamp(30px, 10cqw, 44px);
+}
+#preview .alt .rail {
+  gap: 8px;
+}
+#preview #content .alt.stack .stage {
+  margin-top: 9%;
+  margin-bottom: 12%;
+}
+#content .alt.list summary b {
+  overflow-wrap: anywhere;
+  max-width: 56%;
+}
+#content .sample strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+#preview .alt.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#preview .alt.stack .sample,
+#preview .alt.strip .sample,
+#preview .alt.grid .sample {
+  grid-template-columns: minmax(0, 1fr);
+}
+#preview .field-0 .jf {
+  min-width: 0;
+}
+@container (max-width:334px) {
+  #preview #panel {
+    padding-inline: 4%;
+  }
+  #preview #hero b {
+    font-size: 20px;
+  }
+  #preview #chooser .trigger {
+    padding: 8px 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  #preview #hero small,
+  #preview #foot small {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+  #preview #foot button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  #preview .example .ticket {
+    padding-inline: 8px;
+  }
+  .event-text small {
+    font-size: 11px;
+  }
+}

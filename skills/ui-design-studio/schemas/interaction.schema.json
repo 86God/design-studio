@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-design-studio.local/schemas/interaction.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "initialState", "states", "events"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "initialState": { "type": "string" },
+    "states": { "type": "array" },
+    "events": { "type": "array" },
+    "focusRules": { "type": "array" },
+    "recoveryRules": { "type": "array" }
+  }
+}
+

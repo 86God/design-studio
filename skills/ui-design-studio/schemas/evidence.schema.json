@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-design-studio.local/schemas/evidence.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "implementationDigest", "environment", "gates"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "implementationDigest": { "type": "string" },
+    "environment": { "type": "object" },
+    "gates": { "type": "array" },
+    "notes": { "type": "array" }
+  }
+}
+

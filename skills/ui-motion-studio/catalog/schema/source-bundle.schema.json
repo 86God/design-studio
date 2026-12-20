@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ui-motion-studio/source-bundle",
+  "type": "object",
+  "required": ["source_id", "source_type", "knowledge_lane", "authority", "title", "observed_at", "provenance", "rights"],
+  "properties": {
+    "source_id": { "type": "string" },
+    "source_type": { "type": "string" },
+    "knowledge_lane": { "enum": ["foundation", "frontier", "product"] },
+    "authority": { "enum": ["authoritative", "reviewed", "observed", "inferred"] },
+    "title": { "type": "string" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "provenance": { "type": "object", "required": ["adapter", "locator"] },
+    "rights": { "type": "object", "required": ["redistribution"] }
+  }
+}

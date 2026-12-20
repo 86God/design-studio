@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ui-motion-studio/pattern",
+  "type": "object",
+  "required": ["id", "name", "intent", "states", "accessibility", "performance", "provenance", "evidence_grade"],
+  "properties": {
+    "id": { "type": "string" }, "name": { "type": "string" }, "intent": { "type": "string" },
+    "states": { "type": "array", "minItems": 2 }, "accessibility": { "type": "object" },
+    "performance": { "type": "object" }, "provenance": { "type": "object" },
+    "evidence_grade": { "enum": ["sourced", "specified", "lab-implemented", "browser-verified", "platform-compiled", "platform-interaction-verified", "physical-device-verified", "production-observed"] }
+  }
+}

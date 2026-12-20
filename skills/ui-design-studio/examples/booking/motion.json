@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "transitions": [
+    {
+      "name": "selection",
+      "trigger": "SELECT_SESSION",
+      "from": "unselected",
+      "to": "selected",
+      "properties": ["transform", "border-color", "background-color"],
+      "continuityAnchor": "session card",
+      "durationMs": 220,
+      "interruption": "latest selection wins immediately",
+      "reversal": "same transition in reverse"
+    },
+    {
+      "name": "result",
+      "trigger": "REJECT or CONFIRM",
+      "from": "submitting",
+      "to": "failed or confirmed",
+      "properties": ["opacity", "transform"],
+      "continuityAnchor": "booking summary",
+      "durationMs": 260,
+      "interruption": "actions remain available after state commit",
+      "reversal": "not required"
+    }
+  ],
+  "reducedMotion": {
+    "selection": "instant border and background change",
+    "result": "opacity crossfade under 100ms",
+    "preference": "prefers-reduced-motion or preview control"
+  },
+  "performanceBoundary": "Animate transform and opacity where possible; no continuous background animation or layout-bound spring loop"
+}
+

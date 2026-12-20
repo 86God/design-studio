@@ -1,0 +1,8 @@
+{
+  "priority": ["safety-accessibility-privacy", "platform-constraints", "product-design-system", "verified-patterns", "unverified-trends"],
+  "rules": [
+    {"id":"motion-vs-accessibility","winner":"safety-accessibility-privacy","action":"replace large displacement or autoplay with a static, opacity, or explicit state alternative"},
+    {"id":"trend-vs-platform","winner":"platform-constraints","action":"preserve native semantics and interaction expectations before visual novelty"},
+    {"id":"conflicting-sources","winner":"none","action":"record the conflict, product context, chosen rule, rejected rule, and required experiment"}
+  ]
+}

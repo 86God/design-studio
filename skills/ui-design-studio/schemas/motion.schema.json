@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-design-studio.local/schemas/motion.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "transitions", "reducedMotion", "performanceBoundary"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "transitions": { "type": "array" },
+    "reducedMotion": { "type": "object" },
+    "performanceBoundary": { "type": "string" }
+  }
+}
+

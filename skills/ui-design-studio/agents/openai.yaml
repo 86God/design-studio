@@ -1,0 +1,8 @@
+interface:
+  display_name: "界面设计工作台"
+  short_description: "从产品意图到可验证界面与动效的设计工作流"
+  brand_color: "#D84A2B"
+  default_prompt: "Use $ui-design-studio for this interface task, reuse the accepted direction, and verify the result with appropriate rendered evidence."
+policy:
+  allow_implicit_invocation: true
+

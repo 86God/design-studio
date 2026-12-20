@@ -1,0 +1,848 @@
+[
+  {
+    "id": "press-feedback",
+    "name": "Press feedback",
+    "intent": "Acknowledge direct input immediately",
+    "components": [
+      "buttons"
+    ],
+    "scenarios": [
+      "feedback"
+    ],
+    "tags": [
+      "direct-manipulation"
+    ],
+    "states": [
+      "idle",
+      "pressed",
+      "armed-outside",
+      "committed"
+    ],
+    "accessibility": {
+      "alternate_input": "native button",
+      "reduced_motion": "state styling without displacement"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "material-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "slide-confirm",
+    "name": "Slide confirm",
+    "intent": "Require deliberate intent for consequential actions",
+    "components": [
+      "controls"
+    ],
+    "scenarios": [
+      "confirmation"
+    ],
+    "tags": [
+      "threshold"
+    ],
+    "states": [
+      "idle",
+      "tracking",
+      "confirmed"
+    ],
+    "accessibility": {
+      "alternate_input": "explicit confirm button",
+      "reduced_motion": "progress and label"
+    },
+    "performance": {
+      "properties": [
+        "transform"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "velocity-snap",
+    "name": "Velocity snap",
+    "intent": "Turn release velocity into predictable bounded motion",
+    "components": [
+      "controls"
+    ],
+    "scenarios": [
+      "direct-manipulation"
+    ],
+    "tags": [
+      "snap",
+      "velocity"
+    ],
+    "states": [
+      "idle",
+      "dragging",
+      "settled"
+    ],
+    "accessibility": {
+      "alternate_input": "arrow keys, Home and End",
+      "reduced_motion": "instant snap"
+    },
+    "performance": {
+      "properties": [
+        "transform"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "material-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "container-morph",
+    "name": "Container morph",
+    "intent": "Preserve identity across role changes",
+    "components": [
+      "containers"
+    ],
+    "scenarios": [
+      "composition"
+    ],
+    "tags": [
+      "morph"
+    ],
+    "states": [
+      "compact",
+      "expanded"
+    ],
+    "accessibility": {
+      "alternate_input": "toggle button",
+      "reduced_motion": "cross-fade"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-motion",
+        "material-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "shared-card",
+    "name": "Shared card expansion",
+    "intent": "Preserve source and return path",
+    "components": [
+      "cards"
+    ],
+    "scenarios": [
+      "navigation"
+    ],
+    "tags": [
+      "shared-element"
+    ],
+    "states": [
+      "grid",
+      "detail"
+    ],
+    "accessibility": {
+      "alternate_input": "open and return buttons",
+      "reduced_motion": "opacity and state label"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-motion",
+        "material-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "reorder-list",
+    "name": "Reorder list",
+    "intent": "Communicate position while changing order",
+    "components": [
+      "lists"
+    ],
+    "scenarios": [
+      "organization"
+    ],
+    "tags": [
+      "reorder"
+    ],
+    "states": [
+      "resting",
+      "moving",
+      "placed"
+    ],
+    "accessibility": {
+      "alternate_input": "move up and down buttons",
+      "reduced_motion": "instant reorder"
+    },
+    "performance": {
+      "properties": [
+        "transform"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-accessibility",
+        "apple-gestures"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "continuous-tabs",
+    "name": "Continuous tabs",
+    "intent": "Show stable selection continuity",
+    "components": [
+      "navigation"
+    ],
+    "scenarios": [
+      "selection"
+    ],
+    "tags": [
+      "tabs"
+    ],
+    "states": [
+      "unselected",
+      "selected"
+    ],
+    "accessibility": {
+      "alternate_input": "ARIA tabs and arrows",
+      "reduced_motion": "instant indicator"
+    },
+    "performance": {
+      "properties": [
+        "transform"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-motion",
+        "material-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "interactive-chart",
+    "name": "Interactive chart",
+    "intent": "Reveal change without hiding values",
+    "components": [
+      "charts"
+    ],
+    "scenarios": [
+      "data"
+    ],
+    "tags": [
+      "visualization"
+    ],
+    "states": [
+      "static",
+      "focused"
+    ],
+    "accessibility": {
+      "alternate_input": "text summary",
+      "reduced_motion": "static chart"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "wcag-animation",
+        "apple-accessibility"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "transient-notice",
+    "name": "Transient notice",
+    "intent": "Confirm a transient event without stealing focus",
+    "components": [
+      "notifications"
+    ],
+    "scenarios": [
+      "feedback"
+    ],
+    "tags": [
+      "toast"
+    ],
+    "states": [
+      "queued",
+      "visible",
+      "dismissed"
+    ],
+    "accessibility": {
+      "alternate_input": "live region",
+      "reduced_motion": "instant appearance"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-accessibility",
+        "carbon-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "undo-timer",
+    "name": "Undo timer",
+    "intent": "Keep recovery visible and time-bounded",
+    "components": [
+      "notifications"
+    ],
+    "scenarios": [
+      "recovery"
+    ],
+    "tags": [
+      "undo"
+    ],
+    "states": [
+      "available",
+      "restored",
+      "expired"
+    ],
+    "accessibility": {
+      "alternate_input": "undo button and text time",
+      "reduced_motion": "no countdown animation"
+    },
+    "performance": {
+      "properties": [
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "wcag-pause",
+        "apple-accessibility"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "agent-lifecycle",
+    "name": "Agent lifecycle",
+    "intent": "Distinguish asynchronous work states",
+    "components": [
+      "agent"
+    ],
+    "scenarios": [
+      "asynchronous-work"
+    ],
+    "tags": [
+      "progress",
+      "approval"
+    ],
+    "states": [
+      "plan",
+      "tool",
+      "approval",
+      "progress",
+      "artifact",
+      "retry",
+      "result"
+    ],
+    "accessibility": {
+      "alternate_input": "state text and restrained live region",
+      "reduced_motion": "symbol and label changes"
+    },
+    "performance": {
+      "properties": [
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-accessibility",
+        "carbon-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "success-receipt",
+    "name": "Success receipt",
+    "intent": "Acknowledge one committed completion",
+    "components": [
+      "receipts"
+    ],
+    "scenarios": [
+      "completion"
+    ],
+    "tags": [
+      "success"
+    ],
+    "states": [
+      "idle",
+      "acknowledged",
+      "settled"
+    ],
+    "accessibility": {
+      "alternate_input": "status text",
+      "reduced_motion": "static seal"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-motion",
+        "material-motion"
+      ]
+    },
+    "evidence_grade": "browser-verified"
+  },
+  {
+    "id": "paper-turn",
+    "name": "书页翻动",
+    "intent": "横向拖过书脊，在中途反向。",
+    "components": [
+      "书页"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "paper-turn",
+      "进阶",
+      "书页"
+    ],
+    "states": [
+      "双页",
+      "转动",
+      "落页"
+    ],
+    "accessibility": {
+      "alternate_input": "点击上页、下页",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "expand-spread",
+    "name": "双页与单页",
+    "intent": "向上拖动书本，再从半途拉回。",
+    "components": [
+      "抽屉"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "expand-spread",
+      "进阶",
+      "抽屉"
+    ],
+    "states": [
+      "双页",
+      "连续展开",
+      "单页"
+    ],
+    "accessibility": {
+      "alternate_input": "点击单页或双页",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "origin-photo",
+    "name": "照片原位展开",
+    "intent": "点右页照片，放大后点任意处归还。",
+    "components": [
+      "相册"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "origin-photo",
+      "进阶",
+      "相册"
+    ],
+    "states": [
+      "缩略图",
+      "展开",
+      "返回"
+    ],
+    "accessibility": {
+      "alternate_input": "点击照片与返回按钮",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "radial-reveal",
+    "name": "主题圆形扩散",
+    "intent": "连续切换深浅主题，观察文字位置。",
+    "components": [
+      "主题"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "radial-reveal",
+      "进阶",
+      "主题"
+    ],
+    "states": [
+      "原主题",
+      "触点扩散",
+      "新主题"
+    ],
+    "accessibility": {
+      "alternate_input": "选择主题按钮",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "clip-path"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "glass-lens",
+    "name": "液态玻璃透镜",
+    "intent": "在照片上移动透镜，观察边缘与中心。",
+    "components": [
+      "玻璃"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "glass-lens",
+      "进阶",
+      "玻璃"
+    ],
+    "states": [
+      "静止",
+      "拖动",
+      "定位"
+    ],
+    "accessibility": {
+      "alternate_input": "方向键平移透镜",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "drop-tabs",
+    "name": "水滴吸附",
+    "intent": "按住底部选项滑到另一项再松手。",
+    "components": [
+      "标签"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "drop-tabs",
+      "进阶",
+      "标签"
+    ],
+    "states": [
+      "选中",
+      "拉伸",
+      "归位"
+    ],
+    "accessibility": {
+      "alternate_input": "逐个点选或用键盘选择",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "meal-stack",
+    "name": "跟手卡组",
+    "intent": "从照片拖出前卡，观察下一张如何接手。",
+    "components": [
+      "卡片"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "meal-stack",
+      "进阶",
+      "卡片"
+    ],
+    "states": [
+      "静止",
+      "拖出",
+      "交接"
+    ],
+    "accessibility": {
+      "alternate_input": "点击前后按钮",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "flip-editor",
+    "name": "翻面编辑",
+    "intent": "点餐名编辑，保存或取消，观察返回位置。",
+    "components": [
+      "编辑"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "flip-editor",
+      "进阶",
+      "编辑"
+    ],
+    "states": [
+      "卡面",
+      "编辑",
+      "保存或取消"
+    ],
+    "accessibility": {
+      "alternate_input": "编辑按钮与取消按钮",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "radial-actions",
+    "name": "弧形快捷菜单",
+    "intent": "按住加号向上划到选项，或点开后用键盘选择。",
+    "components": [
+      "快捷操作"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "radial-actions",
+      "进阶",
+      "快捷操作"
+    ],
+    "states": [
+      "折叠",
+      "拖动选择",
+      "执行或取消"
+    ],
+    "accessibility": {
+      "alternate_input": "点击展开后使用 Tab 和回车",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "count-progress",
+    "name": "数字与进度联动",
+    "intent": "连续添加两组，观察数字和圆环。",
+    "components": [
+      "数据"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "count-progress",
+      "进阶",
+      "数据"
+    ],
+    "states": [
+      "原值",
+      "局部更新",
+      "新值"
+    ],
+    "accessibility": {
+      "alternate_input": "逐项添加",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  },
+  {
+    "id": "hold-undo",
+    "name": "长按删除与撤销",
+    "intent": "按住 900 毫秒，或选择二次确认。",
+    "components": [
+      "恢复"
+    ],
+    "scenarios": [
+      "进阶交互"
+    ],
+    "tags": [
+      "hold-undo",
+      "进阶",
+      "恢复"
+    ],
+    "states": [
+      "按住",
+      "移除",
+      "撤销"
+    ],
+    "accessibility": {
+      "alternate_input": "键盘触发后再次确认",
+      "reduced_motion": "直接切换状态，保留手动操作与结果"
+    },
+    "performance": {
+      "properties": [
+        "transform",
+        "opacity"
+      ]
+    },
+    "provenance": {
+      "source_ids": [
+        "apple-gestures",
+        "wcag-animation"
+      ]
+    },
+    "evidence_grade": "lab-implemented"
+  }
+]

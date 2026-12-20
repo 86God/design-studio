@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "note": "这是来源目录，不是已采集的视觉参考库。数量不代表质量；能力和收费以连接时官方信息为准。",
+  "sources": [
+    {
+      "id": "refero",
+      "name": "Refero 官方 Skill + MCP",
+      "urls": [
+        "https://refero.design/mcp",
+        "https://github.com/referodesign/refero_skill",
+        "https://raw.githubusercontent.com/referodesign/refero_skill/master/skills/refero-design/references/mcp-tools.md"
+      ],
+      "role": [
+        "style",
+        "screens",
+        "flows"
+      ],
+      "platforms": [
+        "web",
+        "ios"
+      ],
+      "known_limit": "官方工具文档说明 styles 主要覆盖 Web 营销/产品网站，不是原生 iOS 或 App 内页面的完整样式系统；原生任务优先同平台 screens/flows。分步流程不自动提供动效时序证据。",
+      "access": "官方说明实时研究需要付费计划及 OAuth；本轮未连接。随 Skill 的工艺参考可独立使用。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "mobbin",
+      "name": "Mobbin 官方 MCP",
+      "urls": [
+        "https://mobbin.com/mcp"
+      ],
+      "role": [
+        "screens",
+        "flows",
+        "web-sections"
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "known_limit": "能力以实际发现的官方 schema 为准；不要从截图或步骤推断动画参数。",
+      "access": "官方页面写明 Pro / Team 可用；本轮未连接，不假定用户有订阅。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "mobbin-design",
+      "name": "社区 mobbin-design",
+      "urls": [
+        "https://github.com/notsointresting/mobbin-design"
+      ],
+      "role": [
+        "methodology"
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "known_limit": "独立社区项目，不是 Mobbin 官方 Skill。可借鉴研究先行，不照搬强制招牌动效等风格倾向；未实测其效果。",
+      "access": "README 声明 MIT。未复制上游文件；实际导入须再读取对应提交的 LICENSE/NOTICE 并保留归属。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "curated",
+      "name": "Curated",
+      "urls": [
+        "https://curated.design/"
+      ],
+      "role": [
+        "web-inspiration"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "known_limit": "适合视觉方向候选，不证明页面转化率或原生可用性；本次仅读取目录页。",
+      "access": "公开目录可查看；高级筛选另有付费要求，未核验用户权限。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "godly",
+      "name": "Godly",
+      "urls": [
+        "https://godly.design/"
+      ],
+      "role": [
+        "web-inspiration"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "known_limit": "本次核对目录，不代表逐站体验；选择后需进入具体来源查看。",
+      "access": "公开入口；采集、保存和再使用仍须按实际来源许可。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "apple",
+      "name": "Apple Design Resources",
+      "urls": [
+        "https://developer.apple.com/design/resources/",
+        "https://developer.apple.com/ios/resources/"
+      ],
+      "role": [
+        "platform-system",
+        "official-assets"
+      ],
+      "platforms": [
+        "ios",
+        "ipados",
+        "macos"
+      ],
+      "known_limit": "平台资源是基础，不替用户决定业务信息层级。应选择与项目部署目标匹配的版本。",
+      "access": "官方入口；素材适用许可需分别核查，不打包分发字体。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "emil",
+      "name": "Emil Kowalski Skills",
+      "urls": [
+        "https://github.com/emilkowalski/skills"
+      ],
+      "role": [
+        "motion",
+        "craft"
+      ],
+      "platforms": [
+        "web",
+        "platform-specific-by-skill"
+      ],
+      "known_limit": "区分 Web、Expo、Swift 的适用边界；代码示例或文章不是本项目真机效果证据。",
+      "access": "用户本地已有相关 Skills；本次未安装或升级上游代码。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "tdesign",
+      "name": "TDesign 小程序",
+      "urls": [
+        "https://github.com/Tencent/tdesign-miniprogram"
+      ],
+      "role": [
+        "components",
+        "platform-system"
+      ],
+      "platforms": [
+        "wechat-miniprogram"
+      ],
+      "known_limit": "组件示例不等于完整的业务流程。需要小程序运行环境验证。",
+      "access": "公开官方仓库；实际代码复用以目标版本 LICENSE 为准。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    },
+    {
+      "id": "weui",
+      "name": "WeUI 小程序",
+      "urls": [
+        "https://github.com/Tencent/weui-wxss"
+      ],
+      "role": [
+        "components",
+        "platform-system"
+      ],
+      "platforms": [
+        "wechat-miniprogram"
+      ],
+      "known_limit": "与现有组件体系择一适配，不能混用视觉体系。",
+      "access": "公开官方仓库；实际代码复用以目标版本 LICENSE 为准。",
+      "checked_at": "2026-10-10",
+      "verification": "provider_documentation_read",
+      "live_connection_test": "NOT_RUN",
+      "visual_examples_reviewed_in_this_package": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "booking_mobile_v1",
+  "schemaVersion": "1.0.0",
+  "audience": "想在通勤途中快速预约周末体验活动的中文用户",
+  "userJob": "比较时间与余量，完成预约，并在失败后不丢失选择",
+  "surface": "mobile-first product UI",
+  "platform": ["responsive-web"],
+  "intent": "explore",
+  "constraints": ["真实中文内容", "键盘可完成", "支持减少动态效果", "无外部网络请求"],
+  "existingBehavior": [],
+  "successCriteria": ["可选择场次", "失败后保留选择", "可重试成功", "状态不只依赖颜色"]
+}
+

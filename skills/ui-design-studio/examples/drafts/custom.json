@@ -1,0 +1,22 @@
+{
+ "brief":"重构专注计时器，让我先试时间设置和提醒的不同组合。",
+ "title":"专注计时",
+ "target":"专注页",
+ "mode":"redesign",
+ "layout":"custom",
+ "palette":"ink",
+ "blocks":[
+  {"title":"计时表盘","height":227,"variants":[
+   {"label":"环形进度","html":"<style>div{margin:auto;width:175px;aspect-ratio:1;border:11px solid var(--accent);border-left-color:#ffffff35;border-radius:100%;display:grid;place-content:center;text-align:center}b{font:600 46px system-ui;letter-spacing:-2px}</style><div><small>深度专注</small><b>24:00</b></div>"},
+   {"label":"横向进度","html":"<style>body{padding:28px}b{display:block;font:700 66px system-ui}progress{accent-color:var(--accent);width:100%}</style><small>今日专注时间</small><b>24:00</b><progress max='30' value='24'></progress>"}
+  ]},
+  {"title":"时长设置","height":115,"variants":[
+   {"label":"滑杆","html":"<label>单次时长　<input type='range' min='5' max='60' value='30'></label><p>5 分钟 — 60 分钟</p>"},
+   {"label":"固定档位","html":"<label><input type='radio' name='time'>15 分</label>　<label><input type='radio' name='time' checked>30 分</label>　<label><input type='radio' name='time'>60 分</label>"}
+  ]},
+  {"title":"提醒方式","height":130,"variants":[
+   {"label":"折叠设置","html":"<details><summary>结束提醒</summary><label><input type='checkbox' checked> 轻声提醒</label>　<label><input type='checkbox'> 震动</label></details>"},
+   {"label":"下拉选择","html":"<label>结束提醒　<select><option>轻声</option><option>震动</option><option>静音</option></select></label>"}
+  ]}
+ ]
+}

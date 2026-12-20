@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "initialState": "browsing",
+  "states": ["browsing", "selected", "submitting", "failed", "confirmed"],
+  "events": [
+    { "name": "SELECT_SESSION", "from": ["browsing", "selected", "failed"], "to": "selected", "preserves": ["contactDraft"] },
+    { "name": "SUBMIT", "from": ["selected", "failed"], "to": "submitting", "guard": "sessionSelected" },
+    { "name": "REJECT", "from": ["submitting"], "to": "failed", "preserves": ["selectedSession", "contactDraft"] },
+    { "name": "RETRY", "from": ["failed"], "to": "submitting", "preserves": ["selectedSession", "contactDraft"] },
+    { "name": "CONFIRM", "from": ["submitting"], "to": "confirmed" },
+    { "name": "CHANGE_SELECTION", "from": ["confirmed"], "to": "selected" }
+  ],
+  "focusRules": ["After failure, focus the error summary", "After confirmation, focus the confirmation heading"],
+  "recoveryRules": ["Never clear the selected session on simulated network failure", "Retry is explicit and idempotent in the demo"]
+}
+

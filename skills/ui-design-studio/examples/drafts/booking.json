@@ -1,0 +1,32 @@
+{
+  "name": "活动预约",
+  "theme": {
+    "palette": "ink"
+  },
+  "layout": "tickets",
+  "brief": "重构周末预约页，按日期查场次，失败后保留选择和姓名。",
+  "mode": "redesign",
+  "target": "界面演练 / 交互演练",
+  "eyebrow": "WEEKEND　 /　 03",
+  "menu": "segments",
+  "notes": ["场次、时刻与余位", "姓名输入", "失败重试与改选"],
+  "directions": [
+    {
+      "label": "按场次",
+      "layout": "tickets"
+    },
+    {
+      "label": "按时间",
+      "layout": "agenda",
+      "heading": "plain",
+      "menu": "popover",
+      "result": "receipt"
+    },
+    {
+      "label": "看海报",
+      "layout": "spotlight",
+      "menu": "sheet"
+    }
+  ],
+  "title": "周末体验"
+}

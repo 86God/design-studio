@@ -1,0 +1,5 @@
+{
+  "title": "画册切换时保留当前画面位置",
+  "text": "翻到一半重新按住，画面应停在按下位置。反向拖回时，标题、收藏状态与当前图保持一致。不要把整段手势的平均速度当成松手速度。",
+  "rights": {"redistribution": "allowed", "notes": "Design Studio original example, MIT"}
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设计展 · 本地设计参考站</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#library">跳到案例库</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/" aria-label="设计展首页"
+          ><span class="mark" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          >设计展</a
+        >
+        <nav aria-label="主导航" class="top-nav">
+          <button
+            id="library-tab"
+            class="top-tab"
+            type="button"
+            aria-current="page"
+          >
+            参考库</button
+          ><a href="/studio/" class="top-tab studio-link">设计工作台</a>
+          <button id="project-tab" class="top-tab" type="button">
+            项目参考 <span id="top-picked" class="counter" hidden>0</span>
+          </button>
+        </nav>
+        <button id="add-button" class="button button-accent" type="button">
+          录入素材
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" id="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="hero-label">
+            <span></span> <b id="visibility">本地设计工作台</b>
+          </p>
+          <h1 id="page-title">设计参考库</h1>
+          <p class="hero-description">
+            <a href="/studio/">一句话试稿 ↗</a>　<a href="/showcase/"
+              >设计前后</a
+            >　<a href="/motion/">动效实验室</a>　<a href="/preview/"
+              >界面演练</a
+            >
+          </p>
+          <button id="hero-search" class="hero-search" type="button">
+            <span class="glass" aria-hidden="true"></span> 搜索风格、组件或交互
+          </button>
+        </div>
+        <div id="hero-media" class="hero-media" aria-label="参考案例预览"></div>
+      </section>
+      <section id="library" class="library" aria-labelledby="library-title">
+        <div class="section-head">
+          <div>
+            <h2 id="library-title">案例目录</h2>
+            <p id="result-count" class="subtle" aria-live="polite">
+              正在加载案例…
+            </p>
+          </div>
+          <label class="project-quick"
+            >带入项目
+            <select id="project-select">
+              <option value="">选择项目</option>
+            </select></label
+          >
+        </div>
+        <div id="kind-tabs" class="kind-tabs" aria-label="案例类型"></div>
+        <div id="shelves" class="shelves"></div>
+        <div class="library-layout">
+          <aside class="filters" aria-label="筛选案例">
+            <div class="filter-head">
+              <h3>筛选</h3>
+              <button id="reset-filters" type="button" class="text-button">
+                清除
+              </button>
+            </div>
+            <label class="search-field"
+              ><span class="glass" aria-hidden="true"></span
+              ><span class="sr-only">搜索案例</span
+              ><input
+                id="search"
+                type="search"
+                placeholder="翻页、相机、字标…"
+                autocomplete="off"
+            /></label>
+            <div id="facet-selects"></div>
+            <label class="check"
+              ><input id="featured" type="checkbox" /> 用户精选参考</label
+            >
+          </aside>
+          <div class="gallery-area">
+            <div id="results" class="gallery"></div>
+            <button
+              id="more"
+              type="button"
+              class="button button-secondary more"
+              hidden
+            >
+              加载更多
+            </button>
+          </div>
+        </div>
+      </section>
+      <section
+        id="project-view"
+        class="project-view"
+        hidden
+        aria-labelledby="project-title"
+      >
+        <div class="section-head">
+          <div>
+            <h1 id="project-title">项目参考</h1>
+            <p id="project-brief" class="subtle"></p>
+          </div>
+          <div class="inline">
+            <button
+              id="edit-project"
+              class="button button-secondary"
+              type="button"
+            >
+              编辑项目</button
+            ><button
+              id="new-project"
+              class="button button-accent"
+              type="button"
+            >
+              添加项目
+            </button>
+          </div>
+        </div>
+        <div id="project-switcher" class="project-switcher"></div>
+        <div id="project-content"></div>
+      </section>
+    </main>
+    <dialog id="case-dialog" aria-labelledby="case-title">
+      <div id="case-content"></div>
+    </dialog>
+    <dialog id="project-dialog" aria-labelledby="project-form-title">
+      <form id="project-form" class="dialog-form">
+        <div class="dialog-heading">
+          <h2 id="project-form-title">添加项目</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >项目目录
+          <input
+            name="root"
+            required
+            placeholder="项目绝对路径"
+            autocomplete="off"
+        /></label>
+        <label
+          >项目名称
+          <input name="name" maxlength="80" placeholder="默认使用目录名称"
+        /></label>
+        <label
+          >本次设计任务
+          <textarea
+            name="brief"
+            rows="3"
+            maxlength="2400"
+            placeholder="例如 iOS 阅读页，比较媒体展开、关闭和返回"
+          ></textarea>
+        </label>
+        <p class="form-error" role="alert"></p>
+        <button class="button button-accent" type="submit">保存项目</button>
+      </form>
+    </dialog>
+    <dialog id="reference-dialog" aria-labelledby="reference-form-title">
+      <form id="reference-form" class="dialog-form">
+        <div class="dialog-heading">
+          <h2 id="reference-form-title">录入素材</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+        <label>案例标题 <input name="title" required maxlength="140" /></label>
+        <label
+          >来源链接
+          <input
+            type="url"
+            name="url"
+            placeholder="https://…"
+            autocomplete="off"
+        /></label>
+        <label
+          >本地图片或短视频（可选）
+          <input
+            type="file"
+            name="upload"
+            accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
+          /><small>最大 24 MB。新素材标为「用户精选参考」。</small></label
+        >
+        <div class="form-grid">
+          <label
+            >风格 <input name="style" placeholder="编辑感、便当格"
+          /></label>
+          <label
+            >平台
+            <select name="platform">
+              <option>未标注</option>
+              <option>Web</option>
+              <option>iOS</option>
+              <option>iPadOS</option>
+              <option>macOS</option>
+              <option>移动端</option>
+              <option>Android</option>
+              <option>小程序</option>
+              <option>跨平台</option>
+            </select></label
+          >
+          <label
+            >组件 <input name="component" placeholder="卡片、导航"
+          /></label>
+          <label
+            >交互状态 <input name="state" placeholder="展开与收起、进入与返回"
+          /></label>
+        </div>
+        <label
+          >值得参考的地方
+          <textarea name="note" rows="3" maxlength="1600"></textarea>
+        </label>
+        <p class="form-error" role="alert"></p>
+        <button class="button button-accent" type="submit">保存素材</button>
+      </form>
+    </dialog>
+    <div id="notice" class="notice" role="status" hidden></div>
+  </body>
+</html>

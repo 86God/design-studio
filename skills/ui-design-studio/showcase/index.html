@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design Studio · 设计前后</title>
+    <link rel="stylesheet" href="studio.css" />
+    <link
+      rel="stylesheet"
+      href="../../ui-motion-studio/assets/motion-lab/scenes/scenes.css"
+    />
+    <script
+      defer
+      src="../../ui-motion-studio/assets/motion-lab/scenes/scenes.js"
+    ></script>
+    <script defer src="landscape.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="./index.html"
+          ><span class="sign" aria-hidden="true"><i></i><i></i><i></i></span
+          >Design Studio</a
+        >
+        <nav>
+          <a href="../studio/" id="openTrial">设计工作台</a>
+          <a href="../">设计参考库</a><a href="../motion/">动效实验室</a
+          ><a href="../preview/">界面演练</a>
+        </nav>
+        <button id="motion" aria-pressed="false">减少动态效果</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>设计前后<span>.</span></h1>
+          <p>同一个需求，两种实现。点一下，试试变化。</p>
+        </div>
+        <div class="switch" aria-label="选择设计案例">
+          <button aria-pressed="true">风景画册</button
+          ><button aria-pressed="false">音乐播放</button
+          ><button aria-pressed="false">骑行周报</button>
+        </div>
+      </div>
+      <div class="pair">
+        <section>
+          <h2><b>基础实现</b><small>BEFORE</small></h2>
+          <div id="before" class="frame"></div>
+        </section>
+        <section>
+          <h2><b>应用 Skill 后</b><small>AFTER</small></h2>
+          <div id="after" class="frame"></div>
+        </section>
+      </div>
+      <div class="guide">
+        <div>
+          <h3 id="headline"></h3>
+          <p id="detail"></p>
+        </div>
+        <div class="actions">
+          <button id="run" hidden>▶ 演示一遍</button
+          ><button id="show">设计指令 ↗</button>
+        </div>
+      </div>
+      <footer>
+        按相同需求制作的教学对照，两侧内容与操作联动。图像与数据仅供演示。<span
+          >UI Design Studio　/　UI Motion Studio</span
+        >
+      </footer>
+    </main>
+    <dialog>
+      <button class="close" aria-label="关闭">×</button>
+      <h2>复现这次设计</h2>
+      <p id="prompt"></p>
+      <button id="copy">复制指令</button>
+    </dialog>
+  </body>
+</html>

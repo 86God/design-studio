@@ -1,0 +1,14 @@
+[
+  {"id":"motion-has-purpose","title":"Every motion explains state, causality, hierarchy, or progress","source_ids":["apple-motion","material-motion","carbon-motion"],"priority":"required"},
+  {"id":"frequent-use-restraint","title":"Frequent actions use short, interruptible, low-salience feedback","source_ids":["apple-motion","carbon-motion"],"priority":"required"},
+  {"id":"immediate-feedback","title":"Direct input receives immediate visual state acknowledgment","source_ids":["apple-gestures","material-motion"],"priority":"required"},
+  {"id":"interruptible-continuity","title":"Interrupted motion continues from its current presentation state","source_ids":["apple-motion","material-motion"],"priority":"recommended"},
+  {"id":"spatial-continuity","title":"Transitions preserve identity and spatial origin when that helps orientation","source_ids":["apple-motion","material-motion"],"priority":"recommended"},
+  {"id":"productive-before-expressive","title":"Productive motion may clarify work; expressive motion must stay rare and contextual","source_ids":["carbon-motion","material-motion"],"priority":"recommended"},
+  {"id":"adaptive-layout","title":"Layout and information hierarchy adapt by available space, not device labels alone","source_ids":["material-layouts","apple-accessibility"],"priority":"required"},
+  {"id":"reduced-motion","title":"Remove non-essential displacement while preserving state acknowledgment","source_ids":["apple-accessibility","wcag-animation","wcag-pause"],"priority":"required"},
+  {"id":"alternate-input","title":"Gesture interactions have keyboard and assistive alternatives","source_ids":["apple-accessibility","apple-gestures"],"priority":"required"},
+  {"id":"semantic-tokens","title":"Name motion by purpose and state rather than arbitrary durations","source_ids":["carbon-motion","material-motion"],"priority":"recommended"},
+  {"id":"genuine-variants","title":"Prototype alternatives diverge on explicit product or interaction axes","source_ids":["material-layouts","apple-motion"],"priority":"recommended"},
+  {"id":"evidence-boundaries","title":"Implementation claims carry environment-specific evidence and known limits","source_ids":["apple-accessibility","wcag-animation"],"priority":"required"}
+]

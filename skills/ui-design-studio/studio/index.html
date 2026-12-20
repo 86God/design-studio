@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>设计工作台 · Design Studio</title>
+    <link rel="stylesheet" href="/motion/scenes/scenes.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="samples.css" />
+    <link rel="stylesheet" href="screen.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <script src="/motion/scenes/scenes.js" defer></script>
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a href="/" class="wordmark"><i></i>Design Studio</a>
+      <nav>
+        <a href="/">参考库</a><a href="/motion/">动效实验室</a
+        ><a aria-current="page" href="/studio/">设计工作台</a>
+      </nav>
+      <div class="tools">
+        <button id="undo" title="撤回上一步" aria-label="撤回上一步">↶</button
+        ><button id="redo" title="重做" aria-label="重做">↷</button>
+        <button id="save">保存方案</button
+        ><button class="primary" id="done">确认方案 ↗</button>
+      </div>
+    </header>
+    <div class="project-bar">
+      <button id="openProject" class="project-button">
+        方案与示例 <span>⌄</span>
+      </button>
+      <div id="pages" role="group" aria-label="设计页面"></div>
+      <button id="addPage" title="添加页面" aria-label="添加页面">＋</button>
+      <button
+        id="managePage"
+        aria-label="管理当前页面"
+        title="重命名、排序和复制页面"
+      >
+        •••
+      </button>
+      <div class="view-tabs" role="group" aria-label="画布视图">
+        <button data-view="single">单页</button
+        ><button data-view="compare">原页对照</button
+        ><button data-view="directions">方向对比</button
+        ><button data-view="overview">整套预览</button>
+      </div>
+    </div>
+    <main class="desk">
+      <aside class="outline">
+        <div class="head">
+          <h1>设计初稿</h1>
+          <button id="loadJSON">导入方案</button>
+        </div>
+        <form id="briefForm">
+          <div class="modes">
+            <button type="button" data-mode="new">新功能</button
+            ><button type="button" data-mode="redesign">重构页面</button>
+          </div>
+          <label for="brief">这次想做什么？</label
+          ><textarea id="brief" required maxlength="540" rows="3"></textarea>
+          <input
+            id="target"
+            maxlength="240"
+            placeholder="原页面名称或路径"
+            aria-label="原页面名称或路径"
+            hidden
+          />
+          <button class="generate">✧　生成可操作初稿</button>
+          <small id="source"></small>
+        </form>
+        <div id="evidence" hidden>
+          <div class="head">
+            <h2>原页材料</h2>
+            <button id="infoMore">查看</button>
+          </div>
+          <div id="evidenceFiles"></div>
+          <div class="file-line">
+            <button data-import="shot">＋ 截图</button
+            ><button data-import="source">＋ 源码</button>
+          </div>
+        </div>
+        <div id="ref"></div>
+        <h2>页面结构</h2>
+        <div id="layers"></div>
+        <details id="saves">
+          <summary>我的方案 <span id="nSaved"></span></summary>
+          <div id="saved"></div>
+        </details>
+      </aside>
+      <section class="canvas" aria-label="可操作预览">
+        <div class="actions">
+          <span class="live">实时预览</span>
+          <div class="sizes">
+            <button data-width="auto">自适应</button
+            ><button data-width="mobile">手机</button>
+          </div>
+          <button id="reduce" aria-pressed="false">减少动效</button>
+        </div>
+        <div id="directions" role="group" aria-label="当前页面方向"></div>
+        <div id="pair">
+          <div id="original" hidden></div>
+          <div class="mat">
+            <div id="revision" hidden></div>
+            <article id="preview">
+              <div id="panel">
+                <div id="hero"></div>
+                <div id="chooser"></div>
+              </div>
+              <div id="content"></div>
+              <div id="custom"></div>
+              <div id="foot"></div>
+            </article>
+            <div class="under">
+              <span id="help"></span><button id="replay">↻　重播</button>
+            </div>
+          </div>
+        </div>
+        <div id="compareAll" hidden>
+          <h2 id="comparisonTitle"></h2>
+          <p id="comparisonInfo"></p>
+        </div>
+        <div id="overview" hidden></div>
+      </section>
+      <aside class="inspect">
+        <section id="variants">
+          <div class="head">
+            <h2 id="name"></h2>
+            <span id="count"></span>
+          </div>
+          <div id="choices"></div>
+          <button id="recommend" aria-expanded="false" aria-controls="ideas">
+            <span id="why"></span><b>查看推荐</b>
+          </button>
+          <section id="ideas" hidden>
+            <div class="head">
+              <h2>相关参考</h2>
+              <button id="refresh">刷新素材</button>
+            </div>
+            <div id="matches"></div>
+            <button id="moreMatches">再看一组</button>
+            <button id="useSet">用推荐组合新建方向</button>
+          </section>
+        </section>
+        <section id="style">
+          <div class="head">
+            <h2>整体配色</h2>
+            <span id="scope"></span>
+          </div>
+          <div id="palettes"></div>
+          <label class="ink"
+            >自定义主色 <output id="hex"></output
+            ><input aria-label="自定义主色" type="color" id="customColor"
+          /></label>
+          <div id="themeTools"></div>
+        </section>
+        <button id="copy">复制本页设计指令</button>
+      </aside>
+    </main>
+    <dialog id="library" class="popup" aria-labelledby="libraryTitle">
+      <button data-close aria-label="关闭">×</button>
+      <h2 id="libraryTitle">方案与示例</h2>
+      <div class="examples">
+        <button data-example="travel">
+          <img src="/api/media/motion%3Apaper-turn/0" alt="" /><span
+            ><b>旅行相册</b>对照原页 · 三页联动</span
+          >
+        </button>
+        <button data-example="booking">
+          <img src="originals/booking.jpg" alt="" /><span
+            ><b>周末预约</b>三个改稿 · 失败重试</span
+          >
+        </button>
+        <button data-example="blank">
+          <i>＋</i><span><b>新建方案</b>从一句话开始</span>
+        </button>
+      </div>
+      <p>切换后可撤回。保留当前进度可先保存方案。</p>
+      <button id="pickJSON" class="lift">导入本机 JSON</button>
+      <div id="savedList"></div>
+    </dialog>
+    <dialog id="edit" class="popup" aria-labelledby="editTitle">
+      <button data-close aria-label="关闭">×</button>
+      <h2 id="editTitle"></h2>
+      <form id="editForm">
+        <label
+          >页面名称<input
+            id="pageName"
+            required
+            maxlength="30"
+            placeholder="例如 照片详情"
+        /></label>
+        <div id="newFields">
+          <label
+            >新页面的用途<textarea
+              id="pageGoal"
+              maxlength="540"
+              rows="3"
+              placeholder="例如 看大图，逐张切换，点收藏"
+            ></textarea>
+          </label>
+          <div class="role-presets" id="pageKinds"></div>
+        </div>
+        <div id="pageFields">
+          <label>预览中的标题<input id="pageTitle" maxlength="80" /></label>
+          <label>当前方向名称<input id="directionName" maxlength="24" /></label>
+          <div id="moves">
+            <button type="button" data-edit="left">← 前移</button
+            ><button type="button" data-edit="right">后移 →</button
+            ><button type="button" data-edit="clone">复制页面</button>
+          </div>
+          <div class="danger">
+            <button type="button" data-edit="dropDirection">移除当前方向</button
+            ><button type="button" data-edit="drop">移除这一页</button>
+          </div>
+        </div>
+        <button class="primary" id="editSubmit">确定</button>
+      </form>
+    </dialog>
+    <dialog id="originalInfo" class="popup" aria-labelledby="originalHeading">
+      <button data-close aria-label="关闭">×</button>
+      <h2 id="originalHeading">原始页面</h2>
+      <div id="originDetail"></div>
+      <div class="file-line">
+        <button data-import="shot">选择截图</button
+        ><button data-import="source">选择页面源码</button>
+      </div>
+      <p>
+        图片保存在本机资料目录。源码只在浏览器读取可见文字和界面线索，不会执行。切换到另一台电脑时，需要重新选择本机截图。
+      </p>
+    </dialog>
+    <dialog id="handoff" aria-labelledby="handoffTitle">
+      <button id="close" aria-label="关闭">×</button>
+      <h2 id="handoffTitle">确认这套设计</h2>
+      <p id="message"></p>
+      <div id="selectedPages"></div>
+      <details>
+        <summary>查看完整实现指令</summary>
+        <pre id="spec"></pre>
+      </details>
+      <button id="export">导出 JSON</button
+      ><button class="primary" id="deliver">确认并复制给 AI</button>
+      <p id="result" role="status"></p>
+    </dialog>
+    <dialog id="photo">
+      <button id="photoClose" aria-label="关闭照片">×</button>
+      <div></div>
+    </dialog>
+    <input id="jsonFile" type="file" hidden accept=".json,application/json" />
+    <input
+      id="shotFile"
+      type="file"
+      hidden
+      accept="image/png,image/jpeg,image/webp"
+    />
+    <input
+      id="sourceFile"
+      type="file"
+      hidden
+      accept=".html,.htm,.tsx,.jsx,.mjs,.js,.ts,.swift,.svelte,.vue,.astro,.dart,.kt,.xml,.wxml"
+    />
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "theme": {
+    "palette": "pine"
+  },
+  "pages": [
+    {
+      "id": "album",
+      "name": "相册首页",
+      "mode": "redesign",
+      "layout": "book",
+      "target": "旅行相册 / 首页",
+      "image": {
+        "sample": "journal"
+      },
+      "brief": "做一个旅行相册，能翻页、筛选相集，收藏喜欢的照片。",
+      "directions": [
+        {
+          "label": "纸感装订"
+        },
+        {
+          "label": "胶片横滑",
+          "layout": "strip",
+          "menu": "sheet",
+          "heading": "plain"
+        },
+        {
+          "label": "四格选片",
+          "layout": "grid",
+          "menu": "segments",
+          "action": "save"
+        }
+      ],
+      "notes": ["收藏和筛选状态保留，返回后维持原页码。"]
+    },
+    {
+      "id": "detail",
+      "name": "照片详情",
+      "layout": "cover",
+      "title": "沿途故事",
+      "brief": "放大看照片，翻看背后的故事，能切换到下一张。",
+      "eyebrow": "FIELD NOTES　/　02"
+    },
+    {
+      "id": "preferences",
+      "name": "偏好设置",
+      "layout": "groups",
+      "title": "阅读偏好",
+      "brief": "调整显示、翻页和同步偏好，改完立刻看到开关状态。",
+      "eyebrow": "FIELD NOTES　/　03"
+    }
+  ]
+}

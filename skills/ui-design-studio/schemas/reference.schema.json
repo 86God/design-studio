@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-design-studio.local/schemas/reference.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schemaVersion", "title", "provenance", "rights", "applicability", "observations", "lifecycle"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ref_[a-z0-9_]+$" },
+    "schemaVersion": { "type": "string" },
+    "title": { "type": "string" },
+    "language": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "provenance": { "type": "object" },
+    "rights": { "type": "object" },
+    "applicability": { "type": "object" },
+    "observations": { "type": "object" },
+    "evidence": { "type": "array" },
+    "lifecycle": { "type": "object" }
+  }
+}
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ui-motion-studio/evidence",
+  "type": "object",
+  "required": ["id", "grade", "environment", "checks"],
+  "properties": {
+    "id": { "type": "string" },
+    "grade": { "enum": ["sourced", "specified", "lab-implemented", "browser-verified", "platform-compiled", "platform-interaction-verified", "physical-device-verified", "production-observed"] },
+    "environment": { "type": "string" }, "checks": { "type": "array" }
+  }
+}

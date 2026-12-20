@@ -1,0 +1,10 @@
+[
+  {"id":"apple-motion","owner":"Apple","title":"Human Interface Guidelines: Motion","url":"https://developer.apple.com/design/human-interface-guidelines/motion","last_reviewed_at":"2026-09-19","authority":"authoritative"},
+  {"id":"apple-accessibility","owner":"Apple","title":"Human Interface Guidelines: Accessibility","url":"https://developer.apple.com/design/human-interface-guidelines/accessibility","last_reviewed_at":"2026-09-19","authority":"authoritative"},
+  {"id":"apple-gestures","owner":"Apple","title":"Human Interface Guidelines: Gestures","url":"https://developer.apple.com/design/human-interface-guidelines/gestures","last_reviewed_at":"2026-09-19","authority":"authoritative"},
+  {"id":"material-motion","owner":"Google","title":"Material Design 3: Motion","url":"https://m3.material.io/styles/motion/overview","last_reviewed_at":"2026-09-19","authority":"authoritative"},
+  {"id":"material-layouts","owner":"Google","title":"Material Design 3: Canonical layouts","url":"https://m3.material.io/foundations/layout/canonical-layouts/overview","last_reviewed_at":"2026-09-19","authority":"authoritative"},
+  {"id":"carbon-motion","owner":"IBM","title":"Carbon Design System: Motion","url":"https://carbondesignsystem.com/elements/motion/overview/","last_reviewed_at":"2026-09-19","authority":"authoritative"},
+  {"id":"wcag-animation","owner":"W3C","title":"WCAG 2.2: Animation from Interactions","url":"https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html","last_reviewed_at":"2026-09-19","authority":"authoritative"},
+  {"id":"wcag-pause","owner":"W3C","title":"WCAG 2.2: Pause, Stop, Hide","url":"https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html","last_reviewed_at":"2026-09-19","authority":"authoritative"}
+]

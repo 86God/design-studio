@@ -1,0 +1,41 @@
+{
+  "id": "ref_original_booking_slice",
+  "schemaVersion": "1.0.0",
+  "title": "原创活动预约纵向切片",
+  "language": "zh-CN",
+  "tags": ["预约", "移动端", "渐进披露", "错误恢复"],
+  "provenance": {
+    "publisher": "UI Design Studio",
+    "locator": "examples/booking",
+    "checkedDate": "2026-09-20"
+  },
+  "rights": {
+    "automatedAccess": "not_applicable",
+    "storage": "allowed",
+    "modelAnalysis": "allowed",
+    "codeReuse": "allowed",
+    "publicDisplay": "allowed",
+    "redistribution": "allowed",
+    "basis": "Original example created for this Skill"
+  },
+  "applicability": {
+    "platform": ["web"],
+    "surface": ["product-ui"],
+    "tasks": ["booking", "selection", "retry"],
+    "constraints": ["touch", "keyboard", "reduced-motion"]
+  },
+  "observations": {
+    "observed": ["A persistent selection summary reduces backtracking"],
+    "inferred": ["Progressive disclosure can reduce initial choice load"],
+    "verified": ["Selection, failure recovery, retry, success, keyboard activation, reduced motion, and 430px narrow layout were exercised in the local browser"],
+    "doNotCopy": ["Do not reuse the visual direction without checking the target product's content and tone"]
+  },
+  "evidence": [],
+  "lifecycle": {
+    "status": "approved",
+    "revision": 1,
+    "reviewer": "Codex rendered-browser acceptance",
+    "lastVerified": "2026-09-20",
+    "reason": "Original example passed its declared local-browser evidence gates"
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>设计缩览</title>
+    <link rel="stylesheet" href="/motion/scenes/scenes.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="samples.css" />
+    <link rel="stylesheet" href="screen.css" />
+    <style>
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      #preview {
+        box-shadow: none;
+      }
+    </style>
+    <script defer src="/motion/scenes/scenes.js"></script>
+    <script type="module" src="sheet.mjs"></script>
+  </head>
+  <body class="reduce">
+    <article id="preview">
+      <div id="panel">
+        <div id="hero"></div>
+        <div id="chooser"></div>
+      </div>
+      <div id="content"></div>
+      <div id="custom"></div>
+      <div id="foot"></div>
+    </article>
+  </body>
+</html>

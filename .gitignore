@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+/dist/
+/output/
+/.playwright-cli/
+/workbench-state.json*
+/workbench-assets/
+/.agents/
+/.codex/
+/.serena/

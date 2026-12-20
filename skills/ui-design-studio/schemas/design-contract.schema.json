@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-design-studio.local/schemas/design-contract.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schemaVersion", "audience", "userJob", "surface", "platform", "intent", "constraints"],
+  "properties": {
+    "id": { "type": "string" },
+    "schemaVersion": { "type": "string" },
+    "audience": { "type": "string" },
+    "userJob": { "type": "string" },
+    "surface": { "type": "string" },
+    "platform": { "type": "array", "items": { "type": "string" } },
+    "intent": { "enum": ["preserve", "evolve", "explore"] },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "existingBehavior": { "type": "array", "items": { "type": "string" } },
+    "successCriteria": { "type": "array", "items": { "type": "string" } }
+  }
+}
+

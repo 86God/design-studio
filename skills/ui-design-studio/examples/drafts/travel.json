@@ -1,0 +1,13 @@
+{
+  "brief": "重构旅行相册，试一试纸质相册翻页和不同的筛选控件",
+  "title": "远行手记",
+  "collections": ["第一辑", "海岸线", "樱花季", "山野间"],
+  "layout": "book",
+  "menu": "popover",
+  "palette": "pine",
+  "mode": "redesign",
+  "target": "相册首页",
+  "image": {
+    "sample": "journal"
+  }
+}

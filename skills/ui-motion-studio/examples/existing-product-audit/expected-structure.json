@@ -1,0 +1,1 @@
+{"mutation_policy":"read-only","finding_categories":["correctness","usability","accessibility","performance","craft"],"finding_fields":["location","current_behavior","evidence","affected_users","recommendation","verification","evidence_boundary"]}

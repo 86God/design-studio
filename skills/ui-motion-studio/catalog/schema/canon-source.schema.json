@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ui-motion-studio/canon-source",
+  "type": "object",
+  "required": ["id", "owner", "title", "url", "last_reviewed_at", "authority"],
+  "properties": {
+    "id": { "type": "string" }, "owner": { "type": "string" }, "title": { "type": "string" },
+    "url": { "type": "string", "format": "uri" }, "last_reviewed_at": { "type": "string", "format": "date" },
+    "authority": { "const": "authoritative" }
+  }
+}
