@@ -1,5 +1,9 @@
 # Design Studio
 
+[Album selection tutorial · standalone ZIP](https://github.com/86God/design-studio/releases/download/album-v1/design-studio-album-v1.zip) · [Template catalog](../templates/)
+
+Run `npm start` inside the extracted practice kit or `npm run template -- album` in a repository checkout. Open the printed loopback URL. Requires Node.js 20.11+ and no package installation.
+
 **Compare working drafts, mix individual controls, and give the approved combination to your coding assistant.**
 
 ![The original album and three alternate layouts](media/directions.jpg)

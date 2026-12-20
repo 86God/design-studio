@@ -2,6 +2,10 @@
 
 **先试几版，挑着拼，选定后再让 AI 写进项目。**
 
+> **第 01 期 · 相册**　[下载相册实操包 ZIP](https://github.com/86God/design-studio/releases/download/album-v1/design-studio-album-v1.zip) · [看三版选片与提示词](templates/album/) · [全部模板](templates/)
+>
+> 电脑上完整解压，进入 `design-studio-album` 运行 `npm start`。需要 Node.js 20.11+，不用安装依赖。已经克隆本仓库的同学，在根目录运行 `npm run template -- album` 即可。两种方式都打开终端显示的本地地址。
+
 同一个旅行相册，可以沿装订线翻页，也可以横滑底片，或者四张一起看。想用 A 的纸页、B 的底部筛选和 C 的轻触收藏？直接点对应的组件，留在 A 里试手感。
 
 ![原页和三个可选方向，每个方向下方的按钮都能单独选用](docs/media/directions.jpg)

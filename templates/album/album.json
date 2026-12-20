@@ -1,0 +1,55 @@
+{
+  "name": "快速选片",
+  "title": "快速选片",
+  "brief": "给予见相机做个快速选片页，能边翻边收藏。先出三版让我试，选好再写代码。",
+  "mode": "redesign",
+  "platform": "iOS · SwiftUI",
+  "target": "我的相册 · 快速选片",
+  "eyebrow": "YUJIAN　/　SELECTS",
+  "layout": "book",
+  "theme": {
+    "palette": "paper",
+    "radius": "soft",
+    "type": "serif",
+    "density": "normal"
+  },
+  "collections": [
+    "全部",
+    "精选",
+    "已调整"
+  ],
+  "items": [
+    "山野来信",
+    "沿海公路",
+    "樱花小径",
+    "风的形状"
+  ],
+  "notes": [
+    "保留「双列、单页、跨页」与原来的相册入口。",
+    "原有精选记录在照片版本上，快速选片沿用星标。",
+    "上方切换全部、精选和已调整，中间翻图，底部就地标记。"
+  ],
+  "directions": [
+    {
+      "label": "纸页成册",
+      "layout": "book",
+      "menu": "segments",
+      "heading": "editorial",
+      "action": "save"
+    },
+    {
+      "label": "叠片选图",
+      "layout": "stack",
+      "menu": "popover",
+      "heading": "plain",
+      "action": "hold"
+    },
+    {
+      "label": "横向底片",
+      "layout": "strip",
+      "menu": "sheet",
+      "heading": "plain",
+      "action": "pulse"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+// Run the unmodified public workbench on a random loopback port, with isolated practice storage.
+import { fileURLToPath } from 'node:url';
+import { once } from 'node:events';
+import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+
+const root = fileURLToPath(new URL('.',import.meta.url));
+const file = (...args)=>join(root,...args);
+process.env.UI_DESIGN_STUDIO_HOME = file('.@SLUG@-practice','design');
+process.env.UI_MOTION_STUDIO_HOME = file('.@SLUG@-practice','motion');
+const { createWorkbench }=await import('./design-studio-@STUDIO@/skills/ui-design-studio/workbench/server.mjs');
+const { originals,preparePlan }=await import('./design-studio-@STUDIO@/skills/ui-design-studio/workbench/originals.mjs');
+const spec=file('@SLUG@.json');
+const plan=JSON.parse(readFileSync(spec,'utf8'));
+preparePlan(plan,{spec,project:null,before:file('before.jpg'),store:originals(process.env.UI_DESIGN_STUDIO_HOME)});
+const session={plan,project:null};
+const app=createWorkbench({session});
+const server=app.listen(0);
+if(process.argv.includes('--wait')) session.onSelect=(doc)=>{
+  process.stdout.write('DESIGN_SELECTED '+JSON.stringify(doc)+'\n');
+  server.close();
+  setTimeout(()=>server.closeAllConnections(),750).unref();
+};
+await once(server,'listening');
+console.log('打开下面的地址，点任一张稿子开始试。');
+console.log('http://127.0.0.1:'+server.address().port+'/studio/?view=directions');
+console.log(session.onSelect?'确认并回传后，方案会交给这个进程。':'点确认方案可以复制指令或导出。按 Ctrl+C 结束练习。');

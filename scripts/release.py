@@ -24,6 +24,30 @@ for directory in ("skills", "scripts", "tests", "docs"):
         if path.is_dir() or path.name == ".DS_Store" or "__pycache__" in path.parts:
             continue
         files.append(path)
+templates = root / "templates"
+catalog = json.loads((templates / "catalog.json").read_bytes())
+files.extend((templates / "catalog.json", templates / "README.md"))
+template_media = set()
+for entry in catalog["templates"]:
+    slug = entry["id"]
+    if not re.fullmatch(r"[a-z][a-z0-9-]{0,39}", slug):
+        raise ValueError("Invalid template id")
+    folder = templates / slug
+    if templates.is_symlink() or folder.is_symlink():
+        raise ValueError("Template directory must be local")
+    for name in (
+        "README.md",
+        "guide.md",
+        slug + ".json",
+        "before.jpg",
+        "workbench.jpg",
+    ):
+        path = folder / name
+        if not path.is_file() or path.is_symlink():
+            raise ValueError("Invalid template file: " + name)
+        files.append(path)
+        if path.suffix == ".jpg":
+            template_media.add(path.relative_to(root).as_posix())
 private = re.compile(
     r"/(?:Users|home)/[a-zA-Z0-9_-]+/|[A-Za-z]:\\Users\\|\bgh[pousr]_[A-Za-z0-9]{20,}|\bsk-[A-Za-z0-9_-]{12,}|BEGIN (?:RSA |EC )?PRIVATE KEY|https?://[^/ ]+/content/[a-f0-9-]{36}"
 )
@@ -54,6 +78,7 @@ media = {
         "interactions.mp4",
     }
 }
+media.update(template_media)
 media.update(
     "skills/ui-motion-studio/assets/motion-lab/scenes/" + name
     for name in ("atlas.jpg", "studies.jpg")

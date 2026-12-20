@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "repository": "86God/design-studio",
+  "templates": [
+    {
+      "id": "album",
+      "edition": 1,
+      "keyword": "相册",
+      "title": "快速选片",
+      "description": "像翻相纸一样挑照片 · 可操作的三版相册",
+      "try": "先选 B 叠片，轻拖会回位，划远一点就翻到下一张。",
+      "studio": "0.4.0",
+      "studioTree": "6c6bcd1a6f1215d82c089e23eadb8f3ba7feb0b5",
+      "sha256": "d831b9e3f313ac65f4e4fcd26c09db0d9f848f2fca06b8c63d7120acb8188429"
+    }
+  ]
+}

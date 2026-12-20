@@ -1,12 +1,14 @@
 {
   "name": "design-studio",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Design and compare working UI drafts, assemble a multi-page theme, then hand off the selection to your coding assistant.",
   "license": "MIT",
   "engines": { "node": ">=20.11" },
   "scripts": {
     "start": "node scripts/studio.mjs",
+    "template": "node scripts/template.mjs",
+    "pack:template": "python3 scripts/package_template.py",
     "demo": "node scripts/studio.mjs --public --port 0",
     "draft": "node skills/ui-design-studio/scripts/draft.mjs",
     "setup": "node scripts/install.mjs",
